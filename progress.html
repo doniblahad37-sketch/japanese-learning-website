@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Progress | LANGJAP</title>
+
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="progress.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+
+    <nav class="navbar" aria-label="Main navigation">
+
+      <a class="logo" href="index.html">
+        LANGJAP
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <span class="nav-toggle-lines">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <ul class="nav-links">
+        <li>
+          <a href="index.html">
+            Home
+          </a>
+        </li>
+
+        <li>
+          <a href="kanji.html">
+            Learn Kanji
+          </a>
+        </li>
+
+        <li>
+          <a href="quiz.html">
+            Quiz
+          </a>
+        </li>
+
+        <li>
+          <a href="reallife.html">
+            Real Life
+          </a>
+        </li>
+
+        <li>
+          <a class="active" href="progress.html">
+            Progress
+          </a>
+        </li>
+      </ul>
+
+      <a href="login.php" class="login-btn">Login</a>
+
+
+    </nav>
+
+  </header>
+
+
+  <main class="progress-page">
+
+    <div class="container">
+
+      <!-- PAGE HEADER -->
+
+      <section class="progress-header">
+
+        <p class="page-eyebrow">
+          YOUR LEARNING JOURNEY
+        </p>
+
+        <h1>
+          Your Progress
+        </h1>
+
+        <p>
+          See what you have studied and how your quiz results are improving over time.
+        </p>
+
+      </section>
+
+
+      <!-- MAIN STATS -->
+
+      <section class="stats-grid">
+
+        <article class="stat-card kanji-stat">
+
+          <div class="stat-top">
+            <span class="stat-icon">字</span>
+            <span class="stat-label">Kanji Studied</span>
+          </div>
+
+          <div class="stat-value" id="studied-count">
+            0 / 0
+          </div>
+
+          <div class="progress-track">
+
+            <div class="progress-fill" id="kanji-progress-fill"></div>
+
+          </div>
+
+          <p id="kanji-percent">
+            0% completed
+          </p>
+
+        </article>
+
+
+        <article class="stat-card">
+
+          <div class="stat-top">
+            <span class="stat-icon">✓</span>
+            <span class="stat-label">Last Kanji Quiz</span>
+          </div>
+
+          <div class="stat-value" id="last-score">
+            —
+          </div>
+
+          <p id="last-score-percent">
+            No quiz taken yet
+          </p>
+
+        </article>
+
+
+        <article class="stat-card">
+
+          <div class="stat-top">
+            <span class="stat-icon">%</span>
+            <span class="stat-label">Quiz Average</span>
+          </div>
+
+          <div class="stat-value" id="average-score">
+            —
+          </div>
+
+          <p id="quiz-count">
+            No quiz history yet
+          </p>
+
+        </article>
+
+
+        <article class="stat-card">
+
+          <div class="stat-top">
+            <span class="stat-icon">日</span>
+            <span class="stat-label">Real Life Practice</span>
+          </div>
+
+          <div class="stat-value small-value" id="reallife-score">
+            —
+          </div>
+
+          <p id="reallife-category">
+            No practice completed yet
+          </p>
+
+        </article>
+
+      </section>
+
+
+      <!-- CONTINUE LEARNING -->
+
+      <section class="dashboard-section">
+
+        <div class="section-heading">
+
+          <div>
+            <h2>
+              Continue Learning
+            </h2>
+
+            <p>
+              Pick up from where you left off.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="continue-grid">
+
+          <a href="kanji.html" class="continue-card">
+
+            <div class="continue-icon">
+              字
+            </div>
+
+            <div>
+              <strong>
+                Study Kanji
+              </strong>
+
+              <span>
+                Learn and mark new kanji
+              </span>
+            </div>
+
+            <span class="arrow">
+              →
+            </span>
+
+          </a>
+
+
+          <a href="quiz.html" class="continue-card">
+
+            <div class="continue-icon">
+              ✓
+            </div>
+
+            <div>
+              <strong>
+                Take a Quiz
+              </strong>
+
+              <span>
+                Test your studied kanji
+              </span>
+            </div>
+
+            <span class="arrow">
+              →
+            </span>
+
+          </a>
+
+
+          <a href="reallife.html" class="continue-card">
+
+            <div class="continue-icon">
+              日
+            </div>
+
+            <div>
+              <strong>
+                Real Life Japanese
+              </strong>
+
+              <span>
+                Practice everyday situations
+              </span>
+            </div>
+
+            <span class="arrow">
+              →
+            </span>
+
+          </a>
+
+        </div>
+
+      </section>
+
+
+      <!-- RECENT KANJI QUIZ RESULTS -->
+
+      <section class="dashboard-section">
+
+        <div class="section-heading">
+
+          <div>
+            <h2>
+              Recent Quiz Results
+            </h2>
+
+            <p>
+              Your latest kanji quiz attempts.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="history-card">
+
+          <div id="quiz-history" class="quiz-history"></div>
+
+
+          <div id="history-empty" class="history-empty">
+
+            <div class="empty-icon">
+              問
+            </div>
+
+            <h3>
+              No quiz history yet
+            </h3>
+
+            <p>
+              Take a kanji quiz and your results will appear here.
+            </p>
+
+            <a href="quiz.html" class="btn btn-primary">
+              Start a Quiz
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- REAL LIFE PRACTICE HISTORY -->
+
+      <section class="dashboard-section">
+
+        <div class="section-heading">
+
+          <div>
+            <h2>
+              Real Life Practice History
+            </h2>
+
+            <p>
+              Your latest practice from everyday Japanese situations.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="history-card">
+
+          <div id="reallife-history" class="quiz-history"></div>
+
+
+          <div id="reallife-history-empty" class="history-empty">
+
+            <div class="empty-icon">
+              日
+            </div>
+
+            <h3>
+              No Real Life practice yet
+            </h3>
+
+            <p>
+              Complete a Real Life Japanese quiz and your results will appear here.
+            </p>
+
+            <a href="reallife.html" class="btn btn-primary">
+              Practice Real Life Japanese
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <footer class="site-footer">
+
+    <div class="footer-inner">
+
+      <div>
+        <strong>LANGJAP</strong>
+        <br>
+        Learn practical Japanese step by step.
+      </div>
+
+
+      <div class="footer-links">
+
+        <a href="kanji.html">
+          Kanji
+        </a>
+
+        <a href="quiz.html">
+          Quiz
+        </a>
+
+        <a href="reallife.html">
+          Real Life
+        </a>
+
+        <a href="progress.html">
+          Progress
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <script src="common.js"></script>
+  <script src="progress.js"></script>
+
+</body>
+
+</html>

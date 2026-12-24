@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="LANGJAP helps you learn kanji, practice with quizzes, and understand Japanese used in real everyday situations.">
+  <title>LANGJAP | Japanese for Real Life</title>
+
+  <!-- Single CSS file to prevent conflicts -->
+  <link rel="stylesheet" href="home.css?v=10">
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="index.html" aria-label="LANGJAP Home">
+        <span class="logo-mark">日</span>
+        <span>LANGJAP</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <span class="nav-toggle-lines"><span></span><span></span><span></span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a class="active" href="index.html">Home</a></li>
+        <li><a href="kanji.html">Learn Kanji</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="reallife.html">Real Life</a></li>
+        <li><a href="progress.html">Progress</a></li>
+      </ul>
+
+      <div class="account-area">
+        <a href="login.php" class="login-btn">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="hero-kicker-dot"></span>
+          Japanese for everyday life
+        </div>
+
+        <h1 id="hero-title">
+          Learn Japanese.
+          <span>Recognize it in the real world.</span>
+        </h1>
+
+        <p class="hero-text">
+          Build your kanji knowledge, test what you remember, and practice the Japanese you actually see on menus,
+          bills, signs, notices, and everyday documents.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="kanji.html">
+            Start learning <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-secondary" href="reallife.html">
+            Try Real Life Japanese
+          </a>
+        </div>
+
+        <div class="hero-path" aria-label="LANGJAP learning flow">
+          <div><span>01</span><strong>Learn</strong></div>
+          <i></i>
+          <div><span>02</span><strong>Practice</strong></div>
+          <i></i>
+          <div><span>03</span><strong>Use</strong></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <!-- The image is now loaded via CSS using back.png -->
+        <div class="hero-image" role="img" aria-label="Japanese study desk overlooking Mount Fuji"></div>
+
+        <div class="visual-shade"></div>
+
+        <div class="visual-card visual-card-top">
+          <span class="visual-label">REAL WORLD</span>
+          <strong>読めるようになる</strong>
+          <small>Learn to recognize Japanese around you.</small>
+        </div>
+
+        <div class="visual-card visual-card-bottom">
+          <div class="mini-japanese">居酒屋</div>
+          <div>
+            <strong>Real Life Japanese</strong>
+            <small>Menus • bills • notices</small>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>LANGJAP</strong><br>
+        Practical Japanese for the world outside the classroom.
+      </div>
+      <div class="footer-links">
+        <a href="kanji.html">Kanji</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="reallife.html">Real Life</a>
+        <a href="progress.html">Progress</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Optional: If you deleted common.js, remove this. If you kept it for mobile menu, leave it. -->
+  <script src="common.js"></script>
+
+</body>
+
+</html>

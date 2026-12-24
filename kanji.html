@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Study Japanese kanji, readings and meanings with LANGJAP.">
+  <title>Learn Kanji | LANGJAP</title>
+
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="kanji.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+
+    <nav class="navbar" aria-label="Main navigation">
+
+      <a class="logo" href="index.html">
+        LANGJAP
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <span class="nav-toggle-lines">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <ul class="nav-links">
+
+        <li>
+          <a href="index.html">
+            Home
+          </a>
+        </li>
+
+        <li>
+          <a class="active" href="kanji.html">
+            Learn Kanji
+          </a>
+        </li>
+
+        <li>
+          <a href="quiz.html">
+            Quiz
+          </a>
+        </li>
+
+        <li>
+          <a href="reallife.html">
+            Real Life
+          </a>
+        </li>
+
+        <li>
+          <a href="progress.html">
+            Progress
+          </a>
+        </li>
+
+      </ul>
+
+      <a href="login.php" class="login-btn">Login</a>
+
+    </nav>
+
+  </header>
+
+
+  <main class="kanji-page">
+
+    <div class="container">
+
+      <!-- PAGE HEADER -->
+
+      <section class="kanji-header">
+
+        <div>
+
+          <p class="page-eyebrow">
+            BUILD YOUR KANJI KNOWLEDGE
+          </p>
+
+          <h1>
+            Learn Kanji
+          </h1>
+
+          <p class="kanji-intro">
+            Search kanji, check the reading and meaning,
+            and keep track of what you have learned.
+          </p>
+
+        </div>
+
+        <!-- STUDY COUNTER -->
+
+        <div class="progress-summary">
+
+          <span class="progress-label">
+            Studied
+          </span>
+
+          <strong id="studied-summary">
+            0 / 0
+          </strong>
+
+        </div>
+
+      </section>
+
+
+      <!-- CONTROLS -->
+
+      <section class="kanji-controls">
+
+        <!-- SEARCH -->
+
+        <div class="search-wrapper">
+
+          <label for="kanji-search">
+            Search
+          </label>
+
+          <input type="search" id="kanji-search" placeholder="Search kanji, reading or meaning..." autocomplete="off">
+
+        </div>
+
+        <!-- FILTER -->
+
+        <div class="filter-wrapper">
+
+          <span class="filter-label">
+            Show
+          </span>
+
+          <div class="filter-buttons">
+
+            <button type="button" class="filter-btn active" data-filter="all">
+              All
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="studied">
+              Studied
+            </button>
+
+            <button type="button" class="filter-btn" data-filter="not-studied">
+              Not Studied
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- STATUS -->
+
+      <div id="kanji-status" class="kanji-status">
+        Loading kanji...
+      </div>
+
+
+      <!-- KANJI LIST -->
+
+      <div id="kanji-list"></div>
+
+
+      <!-- EMPTY SEARCH RESULT -->
+
+      <div id="empty-state" class="empty-state hidden">
+
+        <div class="empty-kanji">
+          字
+        </div>
+
+        <h2>
+          No kanji found
+        </h2>
+
+        <p>
+          Try a different search or filter.
+        </p>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- KANJI MODAL -->
+
+  <div class="modal-overlay hidden" id="kanji-modal" aria-hidden="true">
+
+    <div class="kanji-modal" role="dialog" aria-modal="true" aria-labelledby="modal-kanji">
+
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">
+        ×
+      </button>
+
+      <div class="modal-kanji-character" id="modal-kanji">
+        学
+      </div>
+
+      <div class="modal-level" id="modal-level">
+        Level 1
+      </div>
+
+      <div class="kanji-information">
+
+        <div class="info-row">
+
+          <span class="info-label">
+            Reading
+          </span>
+
+          <strong id="modal-reading">
+            がく
+          </strong>
+
+        </div>
+
+        <div class="info-row">
+
+          <span class="info-label">
+            Meaning
+          </span>
+
+          <strong id="modal-meaning">
+            Study
+          </strong>
+
+        </div>
+
+      </div>
+
+      <button type="button" class="study-button" id="modal-study-button">
+        ✓ Mark as Studied
+      </button>
+
+      <a href="quiz.html" class="practice-link">
+        Practice studied kanji →
+      </a>
+
+    </div>
+
+  </div>
+
+
+  <footer class="site-footer">
+
+    <div class="footer-inner">
+
+      <div>
+        <strong>LANGJAP</strong>
+        <br>
+        Learn practical Japanese step by step.
+      </div>
+
+      <div class="footer-links">
+
+        <a href="kanji.html">
+          Kanji
+        </a>
+
+        <a href="quiz.html">
+          Quiz
+        </a>
+
+        <a href="reallife.html">
+          Real Life
+        </a>
+
+        <a href="progress.html">
+          Progress
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <script src="common.js"></script>
+  <script src="kanji.js"></script>
+
+</body>
+
+</html>

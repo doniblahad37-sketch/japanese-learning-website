@@ -1,0 +1,352 @@
+/* ================= PROGRESS PAGE ================= */
+
+.progress-page {
+  padding: 56px 0 20px;
+}
+
+.page-eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+/* ================= PAGE HEADER ================= */
+
+.progress-header {
+  max-width: 700px;
+  margin-bottom: 36px;
+}
+
+.progress-header h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  line-height: 1.1;
+}
+
+.progress-header p:last-child {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+/* ================= STATS ================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  min-height: 205px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--surface-soft);
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.stat-value {
+  margin: auto 0 5px;
+  color: var(--text);
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.small-value {
+  font-size: 1.65rem;
+}
+
+.stat-card p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ================= KANJI PROGRESS BAR ================= */
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e8e3dc;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: width 0.5s ease;
+}
+
+/* ================= DASHBOARD SECTIONS ================= */
+
+.dashboard-section {
+  margin-top: 58px;
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  margin: 0 0 3px;
+  font-size: 1.55rem;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ================= CONTINUE LEARNING ================= */
+
+.continue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.continue-card {
+  min-height: 105px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: white;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.continue-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(53, 107, 115, 0.3);
+}
+
+.continue-icon {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--surface-soft);
+  color: var(--primary-dark);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.continue-card div:nth-child(2) {
+  min-width: 0;
+}
+
+.continue-card strong {
+  display: block;
+}
+
+.continue-card span:not(.arrow) {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.arrow {
+  margin-left: auto;
+  color: var(--primary);
+  font-size: 1.3rem;
+}
+
+/* ================= HISTORY ================= */
+
+.history-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.quiz-history {
+  display: block;
+}
+
+.history-row {
+  min-height: 78px;
+  padding: 14px 20px;
+  display: grid;
+  grid-template-columns: 130px 1fr 120px 80px;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-row:last-child {
+  border-bottom: 0;
+}
+
+.history-date {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.history-type strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.history-type span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.history-score {
+  font-weight: 800;
+}
+
+.history-percent {
+  justify-self: end;
+  min-width: 56px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* ================= REAL LIFE HISTORY ================= */
+
+.reallife-history-name strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.reallife-history-name span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* ================= EMPTY HISTORY ================= */
+
+.history-empty {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  color: var(--primary);
+  font-size: 1.6rem;
+}
+
+.history-empty h3 {
+  margin: 0 0 5px;
+}
+
+.history-empty p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+/* ================= OTHER ================= */
+
+.hidden {
+  display: none !important;
+}
+
+.login-disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 950px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .continue-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= SMALL TABLET ================= */
+
+@media (max-width: 700px) {
+  .history-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px 14px;
+  }
+
+  .history-date {
+    grid-column: 1 / -1;
+  }
+
+  .history-percent {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+  }
+
+  .history-score {
+    display: none;
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 520px) {
+  .progress-page {
+    padding-top: 36px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    min-height: 175px;
+  }
+}

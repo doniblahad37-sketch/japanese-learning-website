@@ -1,0 +1,598 @@
+/* ==================================================
+   1. MAIN PAGE & LAYOUT
+   ================================================== */
+.real-life-page {
+  padding: 56px 0 20px;
+  min-height: 100vh;
+}
+
+.rl-screen {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rl-main-header,
+.rl-section-header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.rl-main-header h1,
+.rl-section-header h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.rl-main-header p,
+.rl-section-header p {
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+
+/* ==================================================
+   2. THE 3x2 CATEGORY GRID (Like the Kanji page)
+   ================================================== */
+.category-grid {
+  display: grid;
+  /* This forces exactly 3 columns */
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 50px;
+}
+
+.category-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 30px 20px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-soft);
+}
+
+.category-icon {
+  font-size: 2.8rem;
+  margin-bottom: 16px;
+}
+
+.category-card h2 {
+  font-size: 1.4rem;
+  color: var(--text);
+  margin: 0;
+  font-weight: 800;
+}
+
+.category-en {
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+
+.category-description {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.category-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.difficulty {
+  color: var(--warning);
+  background: rgba(165, 121, 53, 0.1);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.word-count {
+  color: var(--text-soft);
+}
+
+/* ==================================================
+   3. JAPANESE PREVIEW (Chalkboard & Document)
+   ================================================== */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: opacity 0.2s;
+}
+
+.back-btn:hover {
+  opacity: 0.7;
+}
+
+/* Chalkboard style for menus */
+.scene-menu {
+  background: #2d3a2d;
+  border-radius: var(--radius-md);
+  padding: 40px;
+  border: 4px solid #4a5a4a;
+  box-shadow: var(--shadow-md);
+  color: #f5f0e8;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.scene-menu .scene-title {
+  text-align: center;
+  font-size: 1.6rem;
+  color: #f5f0e8;
+  border-bottom: 1px dashed #5a7a5a;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  font-weight: bold;
+}
+
+.scene-menu .scene-section {
+  font-size: 0.9rem;
+  color: #f0d080;
+  margin: 24px 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.scene-menu .scene-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dotted #4a6a4a;
+  padding: 12px 0;
+}
+
+.scene-menu .scene-japanese {
+  font-size: 1.3rem;
+}
+
+.scene-menu .scene-extra {
+  color: #f0d080;
+  font-weight: bold;
+}
+
+/* Document style for bills/receipts */
+.scene-document {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 40px;
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.scene-document .scene-title {
+  text-align: center;
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  font-weight: bold;
+}
+
+.scene-document .scene-section {
+  font-size: 0.9rem;
+  color: var(--primary);
+  font-weight: bold;
+  margin: 20px 0 10px;
+}
+
+.scene-document .scene-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+/* ==================================================
+   4. STUDY MODE
+   ================================================== */
+.study-summary {
+  max-width: 900px;
+  margin: 0 auto 24px;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  background: var(--surface-soft);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.study-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto 30px;
+}
+
+.study-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.2s ease;
+}
+
+.study-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.study-japanese {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.study-hiragana {
+  font-size: 0.95rem;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.study-english {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ==================================================
+   5. QUIZ SETUP, PLAYING & RESULTS
+   ================================================== */
+.quiz-setup-card,
+.question-card,
+.results-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 50px 40px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  max-width: 650px;
+  margin: 0 auto 30px;
+}
+
+.quiz-type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.quiz-type-card {
+  cursor: pointer;
+}
+
+.quiz-type-card input {
+  position: absolute;
+  opacity: 0;
+}
+
+.quiz-type-card span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: 0.2s ease;
+  background: var(--bg);
+}
+
+.quiz-type-card input:checked+span {
+  border-color: var(--primary);
+  background: var(--surface-tint);
+}
+
+.quiz-type-icon {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.quiz-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--surface-soft);
+  border-radius: var(--radius-sm);
+  margin-bottom: 30px;
+  font-weight: bold;
+}
+
+/* Quiz Playing */
+.quiz-topbar {
+  display: flex;
+  justify-content: space-between;
+  max-width: 650px;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-weight: bold;
+}
+
+.quit-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.quiz-progress {
+  max-width: 650px;
+  height: 8px;
+  margin: 0 auto 40px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.quiz-progress-bar {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+.question-prompt {
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+}
+
+.question-japanese {
+  font-size: 4rem;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: var(--text);
+}
+
+#quiz-answer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+#quiz-input {
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.quiz-feedback {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid var(--border);
+}
+
+.feedback-icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.quiz-feedback.correct .feedback-icon {
+  background: rgba(79, 122, 87, 0.15);
+  color: var(--success);
+}
+
+.quiz-feedback.wrong .feedback-icon {
+  background: rgba(185, 74, 75, 0.15);
+  color: var(--accent);
+}
+
+/* Results */
+.final-score {
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  line-height: 1;
+  margin: 20px 0 10px;
+}
+
+.final-percent {
+  font-size: 1.5rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.result-message {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.result-stats div {
+  padding: 16px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.result-stats span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.result-stats strong {
+  font-size: 1.5rem;
+}
+
+.result-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+/* ==================================================
+   6. READING CHALLENGE & ACTION BUTTONS
+   ================================================== */
+.action-area {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.large-action-btn {
+  min-width: 280px;
+  padding: 16px 32px;
+  font-size: 1.1rem;
+}
+
+.reading-challenge-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 245px);
+  align-items: center;
+  gap: 30px;
+  margin: 60px 0 40px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.reading-challenge-eyebrow {
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.reading-challenge-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+  color: var(--primary-dark);
+}
+
+.reading-challenge-copy>p:not(.reading-challenge-eyebrow) {
+  color: var(--muted);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.reading-challenge-link {
+  display: inline-flex;
+  padding: 10px 20px;
+  background: var(--primary);
+  color: white;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.reading-challenge-link:hover {
+  transform: translateY(-2px);
+}
+
+.reading-challenge-image-link {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.reading-challenge-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==================================================
+   7. MOBILE RESPONSIVENESS
+   ================================================== */
+@media (max-width: 900px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    /* 2 columns on tablets */
+  }
+}
+
+@media (max-width: 600px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+    /* 1 column on phones */
+  }
+
+  .quiz-type-grid,
+  .result-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .reading-challenge-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .reading-challenge-image {
+    height: auto;
+    max-height: 300px;
+  }
+}

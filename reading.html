@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Challenge | LANGJAP</title>
+    <style>
+        :root {
+            --bg: #f6f3ed;
+            --surface: #ffffff;
+            --text: #1d2524;
+            --muted: #727b78;
+            --primary: #315f62;
+            --primary-dark: #244b4e;
+            --accent: #b94f4b;
+            --border: #ded8ce;
+            --radius-md: 18px;
+            --radius-lg: 28px;
+            --shadow-sm: 0 8px 24px rgba(34, 42, 40, 0.07);
+            --shadow-lg: 0 28px 80px rgba(34, 42, 40, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
+        }
+
+        /* Header */
+        .header {
+            padding: 20px;
+            text-align: center;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header a {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Layout */
+        .reading-page {
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .reading-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Wider container for the grid */
+
+        /* Common Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: var(--muted);
+        }
+
+        /* ================= SCREEN 1: IMAGE VIEW ================= */
+        .image-view {
+            display: block;
+        }
+
+        .reading-stage {
+            position: relative;
+            width: 100%;
+            max-height: 75vh;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            background: white;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .reading-stage img {
+            width: 100%;
+            height: auto;
+            max-height: 75vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .action-area {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .action-btn {
+            width: 100%;
+            max-width: 300px;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 8px 20px rgba(49, 95, 98, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg);
+        }
+
+        /* ================= SCREEN 2: MEANING LIST VIEW ================= */
+        .meaning-view {
+            display: none;
+        }
+
+        /* NEW: 2-Column Grid so it fits on screen without scrolling */
+        .meaning-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .meaning-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            /* Slightly smaller radius */
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-xs);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .meaning-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .meaning-kanji {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .meaning-hiragana {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .meaning-english {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Mobile: Go back to 1 column */
+        @media (max-width: 600px) {
+            .meaning-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <a href="reallife.html">← Back to Real Life</a>
+    </div>
+
+    <main class="reading-page">
+        <div class="reading-container">
+
+            <!-- ================= SCREEN 1: IMAGE ================= -->
+            <div id="screen-image" class="image-view">
+                <div class="page-header">
+                    <h1>Read the Notice</h1>
+                    <p>Look at the Japanese notice below. When you are ready, click the button to learn the vocabulary.
+                    </p>
+                </div>
+
+                <div class="reading-stage">
+                    <!-- Make sure your image is named img.png -->
+                    <img src="img.png" alt="Japanese parking notice">
+                </div>
+
+                <div class="action-area">
+                    <button type="button" class="action-btn btn-primary" id="btn-show-meaning">
+                        Learn the Meaning
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= SCREEN 2: MEANINGS ================= -->
+            <div id="screen-meaning" class="meaning-view">
+                <div class="page-header">
+                    <h1>Key Vocabulary</h1>
+                    <p>Here are the important words from the notice.</p>
+                </div>
+
+                <div class="meaning-list">
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">駐輪場</div>
+                        <div class="meaning-hiragana">ちゅうりんじょう</div>
+                        <div class="meaning-english">Bicycle parking lot</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">器物破損</div>
+                        <div class="meaning-hiragana">きぶつはそん</div>
+                        <div class="meaning-english">Property damage</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">無断駐輪</div>
+                        <div class="meaning-hiragana">むだんちゅうりん</div>
+                        <div class="meaning-english">Unauthorized parking</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">取締り</div>
+                        <div class="meaning-hiragana">とりしまり</div>
+                        <div class="meaning-english">Crackdown / Enforcement</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">貯水槽</div>
+                        <div class="meaning-hiragana">ちょすいそう</div>
+                        <div class="meaning-english">Water tank</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">配管</div>
+                        <div class="meaning-hiragana">はいかん</div>
+                        <div class="meaning-english">Plumbing / Pipes</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">事故</div>
+                        <div class="meaning-hiragana">じこ</div>
+                        <div class="meaning-english">Accident</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">犯人</div>
+                        <div class="meaning-hiragana">はんにん</div>
+                        <div class="meaning-english">Culprit / Perpetrator</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">自転車</div>
+                        <div class="meaning-hiragana">じてんしゃ</div>
+                        <div class="meaning-english">Bicycle</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">衝突</div>
+                        <div class="meaning-hiragana">しょうとつ</div>
+                        <div class="meaning-english">Collision</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">監視カメラ</div>
+                        <div class="meaning-hiragana">かんしかめら</div>
+                        <div class="meaning-english">Security camera</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">映像</div>
+                        <div class="meaning-hiragana">えいぞう</div>
+                        <div class="meaning-english">Footage / Video</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">外部</div>
+                        <div class="meaning-hiragana">がいぶ</div>
+                        <div class="meaning-english">Outside / External</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">厳しく</div>
+                        <div class="meaning-hiragana">きびしく</div>
+                        <div class="meaning-english">Strictly</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">絶対</div>
+                        <div class="meaning-hiragana">ぜったい</div>
+                        <div class="meaning-english">Absolutely / Never</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">管理会社</div>
+                        <div class="meaning-hiragana">かんりがいしゃ</div>
+                        <div class="meaning-english">Management company</div>
+                    </div>
+
+                    <div class="meaning-item">
+                        <div class="meaning-kanji">株式会社</div>
+                        <div class="meaning-hiragana">かぶしきがいしゃ</div>
+                        <div class="meaning-english">Corporation / Inc.</div>
+                    </div>
+
+                </div>
+
+                <div class="action-area">
+                    <button type="button" class="action-btn btn-secondary" id="btn-return">
+                        Return to Reading
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const screenImage = document.getElementById("screen-image");
+        const screenMeaning = document.getElementById("screen-meaning");
+        const btnShowMeaning = document.getElementById("btn-show-meaning");
+        const btnReturn = document.getElementById("btn-return");
+
+        btnShowMeaning.addEventListener("click", () => {
+            screenImage.style.display = "none";
+            screenMeaning.style.display = "block";
+            window.scrollTo(0, 0);
+        });
+
+        btnReturn.addEventListener("click", () => {
+            screenMeaning.style.display = "none";
+            screenImage.style.display = "block";
+            window.scrollTo(0, 0);
+        });
+    </script>
+
+</body>
+
+</html>

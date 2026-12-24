@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz | LANGJAP</title>
+
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="quiz.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+
+    <nav class="navbar" aria-label="Main navigation">
+
+      <a class="logo" href="index.html">
+        LANGJAP
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <span class="nav-toggle-lines">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <ul class="nav-links">
+
+        <li>
+          <a href="index.html">
+            Home
+          </a>
+        </li>
+
+        <li>
+          <a href="kanji.html">
+            Learn Kanji
+          </a>
+        </li>
+
+        <li>
+          <a class="active" href="quiz.html">
+            Quiz
+          </a>
+        </li>
+
+        <li>
+          <a href="reallife.html">
+            Real Life
+          </a>
+        </li>
+
+        <li>
+          <a href="progress.html">
+            Progress
+          </a>
+        </li>
+
+      </ul>
+
+      <a href="login.php" class="login-btn">Login</a>
+
+
+    </nav>
+
+  </header>
+
+
+  <main class="quiz-page">
+
+    <div class="quiz-container">
+
+      <!-- ================= START SCREEN ================= -->
+
+      <section id="quiz-start" class="quiz-screen">
+
+        <div class="quiz-heading">
+
+          <p class="page-eyebrow">
+            TEST WHAT YOU HAVE LEARNED
+          </p>
+
+          <h1>
+            Kanji Quiz
+          </h1>
+
+          <p>
+            Choose how you want to practice.
+            Only kanji marked as studied will appear.
+          </p>
+
+        </div>
+
+
+        <div class="settings-card">
+
+          <!-- QUIZ TYPE -->
+
+          <div class="setting-group">
+
+            <h2>
+              What do you want to practice?
+            </h2>
+
+            <div class="option-grid">
+
+              <label class="option-card">
+
+                <input type="radio" name="quiz-type" value="meaning" checked>
+
+                <span class="option-content">
+
+                  <span class="option-icon">
+                    A
+                  </span>
+
+                  <strong>
+                    Meaning
+                  </strong>
+
+                  <small>
+                    Kanji → English
+                  </small>
+
+                </span>
+
+              </label>
+
+
+              <label class="option-card">
+
+                <input type="radio" name="quiz-type" value="reading">
+
+                <span class="option-content">
+
+                  <span class="option-icon">
+                    あ
+                  </span>
+
+                  <strong>
+                    Reading
+                  </strong>
+
+                  <small>
+                    Kanji → Hiragana
+                  </small>
+
+                </span>
+
+              </label>
+
+            </div>
+
+          </div>
+
+
+          <!-- NUMBER OF QUESTIONS -->
+
+          <div class="setting-group">
+
+            <h2>
+              Number of questions
+            </h2>
+
+            <div class="pill-options">
+
+              <label>
+
+                <input type="radio" name="question-count" value="10" checked>
+
+                <span>
+                  10
+                </span>
+
+              </label>
+
+
+              <label>
+
+                <input type="radio" name="question-count" value="20">
+
+                <span>
+                  20
+                </span>
+
+              </label>
+
+
+              <label>
+
+                <input type="radio" name="question-count" value="all">
+
+                <span>
+                  All
+                </span>
+
+              </label>
+
+            </div>
+
+          </div>
+
+
+          <!-- LEVEL -->
+
+          <div class="setting-group">
+
+            <label class="setting-label" for="level-select">
+              Level
+            </label>
+
+            <select id="level-select">
+
+              <option value="all">
+                All Levels
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- STUDIED INFO -->
+
+          <div class="studied-info">
+
+            <span>
+              Studied kanji available
+            </span>
+
+            <strong id="available-count">
+              Loading...
+            </strong>
+
+          </div>
+
+
+          <p id="start-message" class="start-message"></p>
+
+
+          <button type="button" class="btn btn-primary start-btn" id="start-quiz-btn">
+            Start Quiz
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= QUIZ SCREEN ================= -->
+
+      <section id="quiz-playing" class="quiz-screen hidden">
+
+        <!-- TOP BAR -->
+
+        <div class="quiz-topbar">
+
+          <button type="button" class="quit-btn" id="quit-btn">
+            ← Quit
+          </button>
+
+          <span id="question-number">
+            Question 1 / 10
+          </span>
+
+        </div>
+
+
+        <!-- PROGRESS BAR -->
+
+        <div class="quiz-progress">
+
+          <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+
+        </div>
+
+
+        <!-- QUESTION -->
+
+        <div class="question-card">
+
+          <p class="question-label" id="question-label">
+            What does this kanji mean?
+          </p>
+
+          <div class="question-kanji" id="question-kanji">
+            学
+          </div>
+
+
+          <form id="answer-form">
+
+            <label for="answer-input" class="sr-only">
+              Your answer
+            </label>
+
+            <input type="text" id="answer-input" placeholder="Type your answer..." autocomplete="off">
+
+            <button type="submit" class="btn btn-primary answer-btn" id="check-btn">
+              Check Answer
+            </button>
+
+          </form>
+
+
+          <!-- FEEDBACK -->
+
+          <div id="answer-feedback" class="answer-feedback hidden">
+
+            <div id="feedback-icon" class="feedback-icon"></div>
+
+            <h2 id="feedback-title"></h2>
+
+            <p id="feedback-answer"></p>
+
+            <button type="button" class="btn btn-primary" id="next-btn">
+              Next Question
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= RESULTS SCREEN ================= -->
+
+      <section id="quiz-results" class="quiz-screen hidden">
+
+        <div class="results-card">
+
+          <p class="page-eyebrow">
+            QUIZ COMPLETE
+          </p>
+
+          <h1>
+            Your Result
+          </h1>
+
+          <div class="result-score" id="result-score">
+            8 / 10
+          </div>
+
+          <div class="result-percent" id="result-percent">
+            80%
+          </div>
+
+          <p class="result-message" id="result-message"></p>
+
+
+          <!-- RESULT STATS -->
+
+          <div class="result-stats">
+
+            <div>
+
+              <span>
+                Correct
+              </span>
+
+              <strong id="correct-count">
+                0
+              </strong>
+
+            </div>
+
+
+            <div>
+
+              <span>
+                Incorrect
+              </span>
+
+              <strong id="incorrect-count">
+                0
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- MISTAKES -->
+
+          <div class="mistakes-section hidden" id="mistakes-section">
+
+            <h2>
+              Needs Practice
+            </h2>
+
+            <div id="mistakes-list"></div>
+
+          </div>
+
+
+          <!-- ACTIONS -->
+
+          <div class="result-actions">
+
+            <button type="button" class="btn btn-primary" id="retry-btn">
+              Take Quiz Again
+            </button>
+
+            <button type="button" class="btn btn-secondary hidden" id="mistakes-btn">
+              Practice Mistakes
+            </button>
+
+            <a href="kanji.html" class="btn btn-secondary">
+              Back to Kanji
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <footer class="site-footer">
+
+    <div class="footer-inner">
+
+      <div>
+
+        <strong>
+          LANGJAP
+        </strong>
+
+        <br>
+
+        Learn practical Japanese step by step.
+
+      </div>
+
+
+      <div class="footer-links">
+
+        <a href="kanji.html">
+          Kanji
+        </a>
+
+        <a href="quiz.html">
+          Quiz
+        </a>
+
+        <a href="reallife.html">
+          Real Life
+        </a>
+
+        <a href="progress.html">
+          Progress
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <script src="common.js"></script>
+  <script src="quizscript.js?v=2"></script>
+
+</body>
+
+</html>

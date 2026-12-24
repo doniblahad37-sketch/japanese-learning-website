@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Life Japanese | LANGJAP</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="reallife.css?v=5">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="logo" href="index.html"><span class="logo-mark">日</span><span>LANGJAP</span></a>
+            <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><span
+                    class="nav-toggle-lines"><span></span><span></span><span></span></span></button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="kanji.html">Learn Kanji</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a class="active" href="reallife.html">Real Life</a></li>
+                <li><a href="progress.html">Progress</a></li>
+            </ul>
+            <div class="account-area"><a href="login.php" class="login-btn">Login</a></div>
+        </nav>
+    </header>
+
+    <main class="real-life-page">
+        <div class="container">
+            <section class="rl-screen" id="page-categories">
+                <div class="rl-main-header">
+                    <p class="page-eyebrow">JAPANESE OUTSIDE THE CLASSROOM</p>
+                    <h1>Real Life Japanese</h1>
+                    <p>Pick a situation you want to understand.</p>
+                </div>
+
+                <div class="category-grid" id="category-grid"></div>
+
+                <section class="reading-challenge-card">
+                    <div class="reading-challenge-copy">
+                        <p class="reading-challenge-eyebrow">NEW · READING CHALLENGE</p>
+                        <h2>Read Real Japanese</h2>
+                        <p>Read a real-world Japanese notice without furigana first. Then reveal the readings and
+                            meanings.</p>
+                        <!-- FIXED LINK HERE -->
+                        <a class="reading-challenge-link" href="reading.html">Start reading →</a>
+                    </div>
+                    <!-- FIXED LINK HERE -->
+                    <a class="reading-challenge-image-link" href="reading.html">
+                        <img class="reading-challenge-image" src="img.png" alt="Japanese notice" loading="lazy">
+                    </a>
+                </section>
+            </section>
+
+            <section class="rl-screen hidden" id="page-preview">
+                <button type="button" class="back-btn" id="preview-back-btn">← All situations</button>
+                <div class="rl-section-header">
+                    <p class="page-eyebrow">FIRST LOOK</p>
+                    <h1 id="preview-title">Category</h1>
+                    <p>Try to understand as much as you can before revealing the meaning.</p>
+                </div>
+                <div class="real-scene" id="japanese-scene"></div>
+                <div class="action-area"><button type="button" class="btn btn-primary large-action-btn"
+                        id="study-btn">Show Me the Meanings</button></div>
+            </section>
+
+            <section class="rl-screen hidden" id="page-study">
+                <button type="button" class="back-btn" id="study-back-btn">← Back to Japanese</button>
+                <div class="rl-section-header">
+                    <p class="page-eyebrow">STUDY MODE</p>
+                    <h1 id="study-title">Study</h1>
+                    <p>Learn the reading and meaning of each item.</p>
+                </div>
+                <div class="study-summary"><span>Vocabulary in this situation</span><strong id="study-count">0
+                        words</strong></div>
+                <div class="study-grid" id="study-display"></div>
+                <div class="action-area"><button type="button" class="btn btn-primary large-action-btn"
+                        id="quiz-setup-btn">Ready for the Quiz →</button></div>
+            </section>
+
+            <section class="rl-screen hidden" id="page-quiz-setup">
+                <button type="button" class="back-btn" id="quiz-setup-back-btn">← Back to Study</button>
+                <div class="quiz-setup-card">
+                    <p class="page-eyebrow">QUICK CHECK</p>
+                    <h1 id="quiz-setup-title">Quiz</h1>
+                    <p class="setup-description">What do you want to answer with?</p>
+                    <div class="quiz-type-grid">
+                        <label class="quiz-type-card"><input type="radio" name="reallife-quiz-type" value="english"
+                                checked><span><span
+                                    class="quiz-type-icon">A</span><strong>English</strong><small>Japanese → English
+                                    meaning</small></span></label>
+                        <label class="quiz-type-card"><input type="radio" name="reallife-quiz-type"
+                                value="hiragana"><span><span
+                                    class="quiz-type-icon">あ</span><strong>Hiragana</strong><small>Japanese →
+                                    Reading</small></span></label>
+                    </div>
+                    <div class="quiz-info"><span>Questions</span><strong id="quiz-word-count">0</strong></div>
+                    <button type="button" class="btn btn-primary" id="begin-quiz-btn">Start Quiz</button>
+                </div>
+            </section>
+
+            <section class="rl-screen hidden" id="page-quiz">
+                <div class="quiz-topbar"><button type="button" class="quit-btn" id="quiz-back-btn">← Quit
+                        Quiz</button><span id="quiz-question-number">Question 1 / 10</span></div>
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+                </div>
+                <div class="question-card">
+                    <p class="question-prompt" id="quiz-question-prompt">What does this mean?</p>
+                    <div class="question-japanese" id="quiz-question">日本語</div>
+                    <form id="quiz-answer-form">
+                        <label class="sr-only" for="quiz-input">Answer</label>
+                        <input type="text" id="quiz-input" placeholder="Type your answer..." autocomplete="off">
+                        <button type="submit" class="btn btn-primary quiz-check-btn">Check Answer</button>
+                    </form>
+                    <div class="quiz-feedback hidden" id="quiz-feedback">
+                        <div class="feedback-icon" id="feedback-icon"></div>
+                        <h2 id="feedback-title"></h2>
+                        <p id="feedback-answer"></p>
+                        <button type="button" class="btn btn-primary" id="quiz-next-btn">Next Question</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="rl-screen hidden" id="page-results">
+                <div class="results-card">
+                    <p class="page-eyebrow">PRACTICE COMPLETE</p>
+                    <h1>Your Result</h1>
+                    <div class="final-score" id="final-score">0 / 0</div>
+                    <div class="final-percent" id="final-percent">0%</div>
+                    <p class="result-message" id="result-message"></p>
+                    <div class="result-stats">
+                        <div><span>Correct</span><strong id="real-correct-count">0</strong></div>
+                        <div><span>Incorrect</span><strong id="real-incorrect-count">0</strong></div>
+                    </div>
+                    <div class="real-mistakes hidden" id="real-mistakes-section">
+                        <h2>Review These</h2>
+                        <div id="real-mistakes-list"></div>
+                    </div>
+                    <div class="result-actions"><button type="button" class="btn btn-primary"
+                            id="retry-category-btn">Try Again</button><button type="button" class="btn btn-secondary"
+                            id="results-back-btn">Choose Another Situation</button></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><strong>LANGJAP</strong><br>Practical Japanese for the world outside the
+                classroom.</div>
+            <div class="footer-links"><a href="kanji.html">Kanji</a><a href="quiz.html">Quiz</a><a
+                    href="reallife.html">Real Life</a><a href="progress.html">Progress</a></div>
+        </div>
+    </footer>
+    <script src="common.js"></script>
+    <script src="reallife.js?v=5"></script>
+</body>
+
+</html>
